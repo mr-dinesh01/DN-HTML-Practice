@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+    <style>
+        #banner{
+            background-color: blue;
+            color: white;
+            padding:10px;
+        }
+        .highlight{
+            background-color: yellow;
+            font-weight: bold;
+            padding: 3px;
+        }
+        .eventimg{
+            width: 200px;
+            height: 150px;
+            border: 3px solid black;
+            border-radius: 10px;
+            padding: 5px;
+            margin: 10px;
+        }
+
+        #registration{
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        #registration input,
+        #registration select,
+        #registration textarea{
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        #registration button{
+            padding: 10px 20px;
+            background-color: blue;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!--Navigation-->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div id="banner">
+        <h2>Welcome Back, User!</h2>
+        <p>We are happy to see you again at the Local Community Event Portal</p>
+        <p>
+            Special offer: <span style="color:red; font-weight: bold;">Register today and get free event passes!</span>
+        </p>
+    </div>
+
+    <!--Main Content-->
+    <main>
+        <section id="home">
+            <p>Discover upcoming events in your area and connect with your community!</p>
+        </section>
+
+        <section id="events">
+            <h2>Upcoming Events</h2>
+            <ul>
+                <li><strong class="highlight">Community Picnic</strong> - June 15, 2026 at Central Park</li>
+                <li><strong>Farmers Market</strong> - Every Saturday from 8 AM to 1 PM at Main Street</li>
+                <li><strong class="highlight">Outdoor Movie Night</strong> - July 20, 2026 at Riverside Park</li>
+            </ul>
+        </section>
+
+        <section id="gallery">
+            <h2> Images from past events</h2>
+            <table>
+                <tr>
+                    <td>
+                        <img src="images/music.jpg" alt="music event" title="Music Event" class="eventimg">
+                        <p><em>Annual Community Music Festival</em></p>
+                    </td>
+                    <td>
+                        <img src="images/speech.jpg" alt="speech event" title="Speech Event" class="eventimg">
+                        <p><u>Inspirational Public Speaking Session</u></p>
+                    </td>
+                    <td>
+                        <img src="images/sports.jpg" alt="sports event" title="Sports Event" class="eventimg">
+                        <p><strong>Annual Community Sports Tournament</strong></p>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>
+                        <img src="images/music.jpg" alt="music event" title="Music Event" class="eventimg">
+                        <p><u>Annual Community Music Festival</u></p>
+                    </td>
+                    <td>
+                        <img src="images/speech.jpg" alt="speech event" title="Speech Event" class="eventimg">
+                        <p><strong>Inspirational Public Speaking Session</strong></p>
+                    </td>
+                    <td>
+                        <img src="images/sports.jpg" alt="sports event" title="Sports Event" class="eventimg">
+                        <p><em>Annual Community Sports Tournament</em></p>
+                    </td>
+                </tr>
+            </table>
+        </section>
+
+        <section id="registration">
+            <h2>Event Registration Form</h2>
+            <form onsubmit="showMessage(); return false;">
+                <label for="name">Name:</label><br>
+                <input type="text" id="name" name="name" placeholder="Enter your name" required><br><br>
+
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" placeholder="Enter your email" required><br><br>
+
+                <label for="date">Event Date:</label><br>
+                <input type="date" id="date" name="date" required><br><br>
+
+                <label for="event">Select Event:</label><br>
+                <select id="event" name="event" required>
+                    <option value="">Select Event</option>
+                    <option value="community_picnic">Community Picnic</option>
+                    <option value="farmers_market">Farmers Market</option>
+                    <option value="outdoor_movie_night">Outdoor Movie Night</option>
+                </select><br><br>
+
+                <label for="message">Additional Message:</label><br>
+                <textarea id="message" name="message" placeholder="Enter any additional information" rows="4" cols="50"></textarea><br><br>
+
+                <button type="submit">Register</button><br>
+
+                <output id="confirmation"></output>
+            </form>
+
+        </section>
+
+        <section id="contact">
+            <h2>Contact Us</h2>
+            <p>If you have any questions or would like to submit an event, please contact us at 
+                <a href="mailto:info@localcommunityevents.com">info@localcommunityevents.com</a>.</p>
+        </section>
+    </main>
+
+    <!--Footer-->
+    <footer>
+        <p>&copy; 2026 Local Community Event Portal. All rights reserved.</p>
+    </footer>
+
+    <script>
+        function showMessage(){
+            document.getElementById("confirmation").value ="Registration submitted successfully!";
+        }
+    </script>
+</body>
+</html>
